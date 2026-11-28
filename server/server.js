@@ -8,70 +8,66 @@ const server = http.createServer(app);
 const io = new Server(server);
 
 // DATA STORE
+// Each room: { id, players: [{ socket, playerNumber }], boardState, currentPlayer }
 const dataStore = {
-    rooms: []
+    rooms: new Map(),
+    nextRoomId: 1
 }
 
 // HELPER FUNCTIONS
 const getRoom = (socket) => Array.from(socket.rooms)[1];
 
+const findOpenRoom = () => Array.from(dataStore.rooms.values()).find((room) => room.players.length < 2);
+
+const createRoom = () => {
+    const room = { id: dataStore.nextRoomId++, players: [], boardState: null, currentPlayer: 1 };
+    dataStore.rooms.set(room.id, room);
+    return room;
+}
+
+const logRooms = () => console.log('ROOMS', Array.from(dataStore.rooms.values()).map(({ id, players }) => ({ id, players })));
+
 // SOCKET.IO HANDLING
 io.on('connection', (socket) => {
-    const rooms = dataStore.rooms
-    const index = rooms.findIndex((room) => room.length < 2);
-    let room, playerNumber;
+    const room = findOpenRoom() || createRoom();
+    const playerNumber = room.players[0]?.playerNumber === 1 ? 2 : 1;
+    room.players.push({ socket: socket.id, playerNumber });
 
-    if (index !== -1) {
-        playerNumber = rooms[index][0]?.playerNumber === 1 ? 2 : 1;
-        room = index + 1;
-        rooms[index].push({
-            socket: socket.id,
-            room,
-            playerNumber
-        });      
-    } else {
-        playerNumber = 1;
-        room = rooms.length + 1;
-        rooms.push([{
-            socket: socket.id,
-            room,
-            playerNumber
-        }]);    
-    }
-
-    socket.join(room);
-    console.log(`A user connected to Room ${room}`);
-    console.log('ROOMS', rooms);
+    socket.join(room.id);
+    console.log(`A user connected to Room ${room.id}`);
+    logRooms();
     // Emit PlayerNumber to sync client
     io.to(socket.id).emit('thisPlayer', playerNumber);
 
     socket.on('disconnect', () => {
-        rooms.forEach((room, index) => {
-            const itemIndex = room.findIndex((client) => client.socket === socket.id);
-            if (itemIndex !== -1) {
-                room.splice(itemIndex, 1);
-                if (room.length === 0) rooms.splice(index, 1);
-            }
-         });
+        room.players = room.players.filter((client) => client.socket !== socket.id);
+        if (room.players.length === 0) dataStore.rooms.delete(room.id);
         console.log('A user disconnected');
-        console.log('ROOMS', rooms);
+        logRooms();
     });
 
-    socket.on('syncNewGame', (setup) => {
+    // Joining a room with a game in progress catches the client up instead of resetting it.
+    // forceNew (from the NEW GAME button) always deals a fresh board.
+    socket.on('syncNewGame', (setup, forceNew) => {
+        if (room.boardState && !forceNew) {
+            io.to(socket.id).emit('boardState', room.boardState);
+            io.to(socket.id).emit('currentPlayer', room.currentPlayer);
+            return;
+        }
         const board = createBoard(setup);
-        const userRoom = getRoom(socket);
-        const boardState = {
+        room.boardState = {
             tokens: [],
             board,
             activeHex: null,
             enemyHex: null
         }
-        io.to(userRoom).emit('boardState', boardState);
+        io.to(room.id).emit('boardState', room.boardState);
     });
 
     socket.on('syncBoardState', (boardState) => {
         const userRoom = getRoom(socket);
         console.log(`SYNCING BOARD STATE: Room ${userRoom}`);
+        room.boardState = boardState;
         io.to(userRoom).emit('boardState', boardState);
     })
 
@@ -90,6 +86,7 @@ io.on('connection', (socket) => {
     socket.on('syncCurrentPlayer', (nextPlayer) => {
         const userRoom = getRoom(socket);
         console.log(`SYNCING CURRENT PLAYER: Room ${userRoom}`);
+        room.currentPlayer = nextPlayer;
         io.to(userRoom).emit('currentPlayer', nextPlayer);
     })
 

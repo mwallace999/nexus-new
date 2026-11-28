@@ -357,8 +357,9 @@ export const useGameStore = defineStore('game', {
                 activeHex: null
             });
         },
-        syncNewGame() {
-            socket.emit('syncNewGame', this.setup);
+        // forceNew = true deals a fresh board; otherwise joins the room's game in progress
+        syncNewGame(forceNew = false) {
+            socket.emit('syncNewGame', this.setup, forceNew);
         },
         syncRollFilter(filterData) {
             // filterData = {[hexId]: [1, 2, 3]}

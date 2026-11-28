@@ -33,7 +33,7 @@ export default {
     methods: {
         ...mapActions(useGameStore, ['endTurn', 'syncNewGame']),
         newGame() {
-            this.syncNewGame();
+            this.syncNewGame(true);
         },
         onEndTurn() {
             this.endTurn();
