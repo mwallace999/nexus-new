@@ -4,6 +4,7 @@
 
 <script>
 import TableTop from './components/table/TableTop.vue'
+import { useGameStore } from './store'
 
 export default {
     name: 'App',
@@ -11,7 +12,7 @@ export default {
         TableTop
     },
     created() {
-        this.$store.dispatch('listenToServerEvents');
+        useGameStore().listenToServerEvents();
     }
 }
 </script>

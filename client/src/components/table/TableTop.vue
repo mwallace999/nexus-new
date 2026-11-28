@@ -19,8 +19,9 @@
 import BoardLayout from './board/BoardLayout.vue'; 
 import TokenInfoLayout from './token-info/TokenInfoLayout.vue';
 import DiceLayout  from '../dice/DiceLayout.vue';
-import PlayerInfoLayout from './player-info/PlayerInfoLayout'
-import { mapGetters } from 'vuex';
+import PlayerInfoLayout from './player-info/PlayerInfoLayout.vue'
+import { mapState } from 'pinia';
+import { useGameStore } from '../../store';
 
 export default {
     components: {
@@ -34,7 +35,7 @@ export default {
         };
     },
     computed: {
-        ...mapGetters(['activeHex', 'enemyHex', 'fetchDiceByHexId', 'activeModal', 'isCurrentPlayer']),
+        ...mapState(useGameStore, ['activeHex', 'enemyHex', 'fetchDiceByHexId', 'activeModal', 'isCurrentPlayer']),
     },
     methods: {
     },

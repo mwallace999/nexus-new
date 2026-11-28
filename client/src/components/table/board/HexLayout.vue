@@ -14,7 +14,8 @@
 
 <script>
 import TokenLayout from './TokenLayout.vue'
-import { mapActions } from 'vuex';
+import { mapActions } from 'pinia';
+import { useGameStore } from '../../../store';
 
 
 export default {
@@ -28,7 +29,7 @@ export default {
         return {};
     },
     methods: {
-        ...mapActions(['handleHexClick'])
+        ...mapActions(useGameStore, ['handleHexClick'])
     },
 };
 </script>

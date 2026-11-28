@@ -12,7 +12,8 @@
 
 <script>
 import HexLayout from './HexLayout.vue';
-import { mapGetters, mapActions } from 'vuex';
+import { mapActions, mapState } from 'pinia';
+import { useGameStore } from '../../../store';
 
 export default {
     components: {
@@ -34,10 +35,10 @@ export default {
         this.resizeObserver?.disconnect();
     },
     computed: {
-        ...mapGetters(['board']),
+        ...mapState(useGameStore, { board: 'displayBoard' }),
     },
     methods: {
-        ...mapActions(['syncNewGame']),
+        ...mapActions(useGameStore, ['syncNewGame']),
         fitBoard() {
             const { viewport, board } = this.$refs;
             if (!viewport || !board) return;

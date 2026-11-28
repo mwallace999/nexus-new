@@ -16,7 +16,8 @@
 </template>
 
 <script>
-import { mapGetters, mapActions } from 'vuex';
+import { mapActions, mapState, mapWritableState } from 'pinia';
+import { useGameStore } from '../../../store';
 
 export default {
     components: {
@@ -26,14 +27,11 @@ export default {
         };
     },
     computed: {
-        ...mapGetters(['currentPlayer']),
-       thisPlayer: {
-            get() { return this.$store.state.thisPlayer; }, // Get the value from Vuex
-            set(value) { this.$store.commit('setThisPlayer', value); } // Update the value in Vuex
-        },
+        ...mapState(useGameStore, ['currentPlayer']),
+        ...mapWritableState(useGameStore, ['thisPlayer']),
     },
     methods: {
-        ...mapActions(['endTurn', 'syncNewGame']),
+        ...mapActions(useGameStore, ['endTurn', 'syncNewGame']),
         newGame() {
             this.syncNewGame();
         },

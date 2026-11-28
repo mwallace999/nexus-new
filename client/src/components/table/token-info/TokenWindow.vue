@@ -21,7 +21,8 @@
 
 <script>
 import TokenLayout from '../board/TokenLayout.vue'
-import { mapActions, mapGetters } from 'vuex';
+import { mapActions, mapState } from 'pinia';
+import { useGameStore } from '../../../store';
 
 export default {
     components: {
@@ -36,10 +37,10 @@ export default {
         };
     },
     computed: {
-        ...mapGetters(['thisPlayer']),
+        ...mapState(useGameStore, ['thisPlayer']),
     },
     methods: {
-        ...mapActions(['syncRollFilter']),
+        ...mapActions(useGameStore, ['syncRollFilter']),
         sliceClick(sliceId) {
             if (!this.selectedSlices.includes(sliceId) && this.tokenData?.tokenLevelArray[sliceId]) this.selectedSlices.push(sliceId);
             else this.selectedSlices = this.selectedSlices.filter(slice => slice !== sliceId);

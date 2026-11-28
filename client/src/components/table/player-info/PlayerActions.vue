@@ -13,7 +13,8 @@
 </template>
 
 <script>
-import { mapGetters, mapActions } from 'vuex';
+import { mapActions, mapState } from 'pinia';
+import { useGameStore } from '../../../store';
 
 export default {
     components: {
@@ -24,10 +25,10 @@ export default {
         };
     },
     computed: {
-        ...mapGetters(['currentAction', 'activeHex'])
+        ...mapState(useGameStore, ['currentAction', 'activeHex'])
     },
     methods: {
-        ...mapActions(['handleActionClick']),
+        ...mapActions(useGameStore, ['handleActionClick']),
     },
 };
 </script>

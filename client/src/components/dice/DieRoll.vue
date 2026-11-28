@@ -5,7 +5,8 @@
 </template>
 
 <script>
-import { mapGetters, mapActions } from 'vuex';
+import { mapActions, mapState } from 'pinia';
+import { useGameStore } from '../../store';
 
 export default {
     components: {
@@ -18,7 +19,7 @@ export default {
         };
     },
     computed: {
-        ...mapGetters([]),
+        ...mapState(useGameStore, []),
         dieStyle() {
             const textColor = ['white'].includes(this.dieData.color) ? 'black' : 'white' ;
             return {
@@ -29,7 +30,7 @@ export default {
         }
     },
     methods: {
-        ...mapActions([]),
+        ...mapActions(useGameStore, []),
     },
 };
 </script>

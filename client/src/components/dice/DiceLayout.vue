@@ -17,8 +17,9 @@
 <script>
 import DiceRow from './DiceRow.vue';
 import TokenWindow from '../table/token-info/TokenWindow.vue'
-import { mapGetters, mapActions } from 'vuex';
-import { VDialog } from 'vuetify/lib/components/VDialog';
+import { mapActions, mapState } from 'pinia';
+import { useGameStore } from '../../store';
+import { VDialog } from 'vuetify/components';
 
 export default {
     components: {
@@ -32,7 +33,7 @@ export default {
         };
     },
     computed: {
-        ...mapGetters(['activeHex', 'enemyHex', 'fetchDiceByHexId', 'isCurrentPlayer', 'fetchTokenByHexId']),
+        ...mapState(useGameStore, ['activeHex', 'enemyHex', 'fetchDiceByHexId', 'isCurrentPlayer', 'fetchTokenByHexId']),
         tokenData() {
             return this.isCurrentPlayer ? this.fetchTokenByHexId(this.activeHex) : this.fetchTokenByHexId(this.enemyHex);
         },
@@ -41,7 +42,7 @@ export default {
         },
      },
     methods: {
-        ...mapActions(['rollDice', 'syncActiveModal', 'resetDice', 'syncRollFilter']),
+        ...mapActions(useGameStore, ['rollDice', 'syncActiveModal', 'resetDice', 'syncRollFilter']),
         closeDialog() {
             this.resetDice();
             this.syncActiveModal();

@@ -8,7 +8,8 @@
 <script>
 import TokenActions from './TokenActions.vue';
 import TokenWindow from './TokenWindow.vue'
-import { mapGetters } from 'vuex';
+import { mapState } from 'pinia';
+import { useGameStore } from '../../../store';
 
 export default {
     components: {
@@ -20,7 +21,7 @@ export default {
         };
     },
     computed: {
-        ...mapGetters(['activeHex', 'enemyHex', 'fetchTokenByHexId', 'isCurrentPlayer']),
+        ...mapState(useGameStore, ['activeHex', 'enemyHex', 'fetchTokenByHexId', 'isCurrentPlayer']),
         tokenData() {
             if (this.isCurrentPlayer && this.activeHex) return  this.fetchTokenByHexId(this.activeHex);
             else if (this.enemyHex) return this.fetchTokenByHexId(this.enemyHex);

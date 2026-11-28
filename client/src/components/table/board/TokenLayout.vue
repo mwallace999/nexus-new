@@ -33,7 +33,8 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex';
+import { mapState } from 'pinia';
+import { useGameStore } from '../../../store';
 
 export default {
     props: {
@@ -51,7 +52,7 @@ export default {
         };
     },
     computed: {
-        ...mapGetters(['activeHex', 'enemyHex', 'playerStyles']),
+        ...mapState(useGameStore, ['activeHex', 'enemyHex', 'playerStyles']),
         tokenPlayer() { return this.tokenData.tokenPlayer },
         tokenLevelArray() { return this.tokenData.tokenLevelArray },
         tokenLevel() { return this.tokenData.tokenLevel ? this.tokenData.tokenLevel : ''},
