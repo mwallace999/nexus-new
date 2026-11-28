@@ -76,7 +76,7 @@ const store = createStore({
         },
         setup: {
             colors: ['red', 'green', 'blue'],
-            layout: [3, 4, 5, 4, 3]
+            layout: [5, 6, 7, 8, 9, 8, 7, 6, 5]
         },
         activeModal: null, // 'diceRoller'
         rollResult: null,  // { activeHexId: [3, 4, 5, 2], enemyHexId: [1, 6, 6] }
