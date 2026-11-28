@@ -34,22 +34,43 @@ export default {
 </script>
 
 <style scoped>
-
 .token-actions-grid {
+    background-color: gray;
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr;
+    gap: 8px;
+    padding: 8px;
     overflow: hidden;
 }
-.token-action-button{
+.token-action-button {
     height: 100%;
-    background-color: green;
-    border: solid black 2px;
     display: flex;
     justify-content: center;
     align-items: center;
+    border: 2px solid #111;
+    border-radius: 8px;
+    background: linear-gradient(#444, #262626);
+    color: #f1e7c9;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 3px 0 #000;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.08s, box-shadow 0.08s;
 }
+.token-action-button:hover {
+    background: linear-gradient(#555, #303030);
+}
+.token-action-button:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 0 #000;
+}
+/* Selected action */
 .token-action-button.active {
-    background-color: yellow;
+    background: linear-gradient(#f0cf6a, #b88d24);
+    color: #1a1a1a;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 0 #000, 0 0 10px rgba(240, 207, 106, 0.6);
 }
 </style>

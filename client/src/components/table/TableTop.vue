@@ -1,15 +1,15 @@
 <template>
     <!-- TABLE -->
     <div :class="{ 'table-top': true, 'disable-mouse': !isCurrentPlayer }">
-        <div class="header border"></div>
+        <div class="header border"><dev-header></dev-header></div>
 
         <div class="border"><player-info-layout></player-info-layout></div>
-        <div class="center border gray"><board-layout></board-layout></div>
+        <div class="center border felt"><board-layout></board-layout></div>
         <div class="border gray"><token-info-layout></token-info-layout></div>
 
-        <div class="border"></div>
-        <div class="border"></div>
-        <div class="border"></div>   
+        <div class="border gray"></div>
+        <div class="border gray"></div>
+        <div class="border gray"></div>
     </div>
     <!-- DIALOGS -->
     <dice-layout v-if="activeModal === 'diceRoller'"></dice-layout>
@@ -20,6 +20,7 @@ import BoardLayout from './board/BoardLayout.vue';
 import TokenInfoLayout from './token-info/TokenInfoLayout.vue';
 import DiceLayout  from '../dice/DiceLayout.vue';
 import PlayerInfoLayout from './player-info/PlayerInfoLayout.vue'
+import DevHeader from './DevHeader.vue';
 import { mapState } from 'pinia';
 import { useGameStore } from '../../store';
 
@@ -28,7 +29,8 @@ export default {
         BoardLayout,
         TokenInfoLayout,
         DiceLayout,
-        PlayerInfoLayout
+        PlayerInfoLayout,
+        DevHeader
     },
     data() {
         return {
@@ -52,7 +54,9 @@ export default {
     margin: 10px;
 }
 .header {
-    grid-column: 1 / 4
+    grid-column: 1 / 4;
+    /* Dev controls stay usable even when it's not this player's turn */
+    pointer-events: auto;
 }
 .center {
     display: flex;
@@ -66,6 +70,10 @@ export default {
 }
 .gray {
     background-color: gray;
+}
+.felt {
+    /* Dark billiard-table green, slightly lighter in the middle like lit felt */
+    background: radial-gradient(ellipse at center, #1b8a52 0%, #126b40 70%, #0e5a35 100%);
 }
 .disable-mouse {
     pointer-events: none;

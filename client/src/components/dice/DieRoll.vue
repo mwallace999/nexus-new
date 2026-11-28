@@ -21,7 +21,7 @@ export default {
     computed: {
         ...mapState(useGameStore, []),
         dieStyle() {
-            const textColor = ['white'].includes(this.dieData.color) ? 'black' : 'white' ;
+            const textColor = ['white', 'yellow'].includes(this.dieData.color) ? 'black' : 'white' ;
             return {
                 'background-color': this.dieData.color,
                 'color': textColor,

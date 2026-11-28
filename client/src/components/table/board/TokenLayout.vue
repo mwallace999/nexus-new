@@ -47,7 +47,9 @@ export default {
             colorMap: {
                 'red': '#520202',
                 'green': '#033c04',
-                'blue': '#06065c'
+                'blue': '#06065c',
+                'yellow': '#5c5200',
+                'purple': '#3a0a4d'
             }
         };
     },
