@@ -1,7 +1,7 @@
 <template>
     <div class="hexagon outer-border" @click="console.log('HEX CLICKED', hexData); handleHexClick(hexData.id)">
         <div :class="['hexagon', 'inner-border', ...hexData.hexStatusArray]" :style="{ backgroundColor: hexData.hexBorderColor || hexData.hexColor}">
-        <div :class="['hexagon', 'inner-hex', ...hexData.hexStatusArray]" :style="{ backgroundColor: hexData.hexColor }">
+        <div :class="['hexagon', 'inner-hex', ...hexData.hexStatusArray]" :style="innerHexStyle">
             <token-layout
                 v-if="hexData.tokenPlayer"
                 :token-data="hexData"
@@ -16,6 +16,7 @@
 import TokenLayout from './TokenLayout.vue'
 import { mapActions } from 'pinia';
 import { useGameStore } from '../../../store';
+import landImages from '../../../lib/landImages';
 
 
 export default {
@@ -27,6 +28,16 @@ export default {
     },
     data() {
         return {};
+    },
+    computed: {
+        // Land artwork for the hex's color, with the plain color as a fallback
+        innerHexStyle() {
+            const image = landImages[this.hexData.hexColor];
+            return {
+                backgroundColor: this.hexData.hexColor,
+                backgroundImage: image ? `url(${image})` : 'none'
+            };
+        }
     },
     methods: {
         ...mapActions(useGameStore, ['handleHexClick'])
@@ -61,8 +72,11 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
+    background-size: cover;
+    background-position: center;
 }
 .hidden {
-    background-color: rgb(64, 64, 64) !important;
+    /* Shorthand so unrevealed hexes hide the land artwork as well as the color */
+    background: rgb(64, 64, 64) !important;
 }
 </style>

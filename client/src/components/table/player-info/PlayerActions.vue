@@ -1,13 +1,13 @@
 <template>
     <div class="player-actions-grid">
-        <button v-for="action in actions" :key="action" 
+        <button v-for="action in actions" :key="action.id"
             :class="{
                 'player-action-button':  true,
-                'active': action === currentAction
+                'active': action.id === currentAction
             }"
-            @click="handleActionClick(action)"
+            @click="handleActionClick(action.id)"
         >
-            {{ action }}
+            {{ action.label }}
         </button>
     </div>
 </template>
@@ -21,7 +21,10 @@ export default {
     },
     data() {
         return {
-            actions: ['SUMMON', '???']
+            actions: [
+                { id: 'SUMMON', label: 'SUMMON' },
+                { id: 'PLAYER_TBD', label: '???' }
+            ]
         };
     },
     computed: {
