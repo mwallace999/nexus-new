@@ -1,0 +1,61 @@
+/* Shared look for the table: colors and buttons */
+:root {
+    --cream: #f1e7c9;
+    --brass: #c9a45c;
+    --brass-light: #ecd393;
+    --wood-rim: #1e1108;
+}
+
+/* Carved stone button with engraved lettering */
+.btn {
+    padding: 10px 22px;
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    background:
+        linear-gradient(rgba(30, 28, 26, 0.72), rgba(30, 28, 26, 0.72)),
+        url('../assets/table/Stone.jpg') center / cover;
+    color: var(--cream);
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.25),
+        0 3px 0 #000,
+        0 4px 8px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    transition: background 0.15s, transform 0.08s, box-shadow 0.08s;
+}
+.btn:hover {
+    background:
+        linear-gradient(rgba(30, 28, 26, 0.55), rgba(30, 28, 26, 0.55)),
+        url('../assets/table/Stone.jpg') center / cover;
+}
+.btn:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 0 #000;
+}
+/* Primary action: brass trim */
+.btn-brass {
+    border-color: var(--brass);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 0 0 1px rgba(201, 164, 92, 0.6),
+        0 3px 0 #000,
+        0 4px 8px rgba(0, 0, 0, 0.45);
+}
+/* Reset / dev-only action: stone with a red stain */
+.btn-oxblood {
+    background:
+        linear-gradient(rgba(95, 22, 20, 0.78), rgba(60, 12, 12, 0.82)),
+        url('../assets/table/Stone.jpg') center / cover;
+    color: #f1e7c9;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+}
+.btn-oxblood:hover {
+    background:
+        linear-gradient(rgba(115, 30, 26, 0.7), rgba(75, 16, 14, 0.75)),
+        url('../assets/table/Stone.jpg') center / cover;
+}

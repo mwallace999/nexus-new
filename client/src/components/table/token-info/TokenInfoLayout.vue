@@ -39,4 +39,7 @@ export default {
     display: grid;
     grid-template-rows: 80% 20%;
 }
+.token-info-layout :deep(.token-window) {
+    background: transparent;
+}
 </style>

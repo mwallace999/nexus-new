@@ -9,7 +9,8 @@
         :style="{
             background: tokenLevelGradient,
             visibility: showLevels,
-            borderColor: playerColorHighlight
+            borderColor: playerColorHighlight,
+            borderWidth: tokenBorderWidth
         }"
     >
         <div
@@ -22,7 +23,8 @@
             :style="{
                 backgroundColor: playerColor,
                 visibility: 'visible',
-                borderColor: playerColorHighlight
+                borderColor: playerColorHighlight,
+                borderWidth: tokenBorderWidth
             }"
         >
             <h1 :style="{ color: playerColorHighlight}">
@@ -62,6 +64,8 @@ export default {
         showLevels() { return this.tokenLevel ? 'visible' : 'hidden'},
         playerColor() { return this.playerStyles[this.tokenPlayer].color },
         playerColorHighlight() { return this.playerStyles[this.tokenPlayer].highlightColor },
+        // Black tokens get a 1px thinner outline than white ones
+        tokenBorderWidth() { return this.playerColor === 'black' ? '1px' : '2px' },
         tokenLevelGradient() {
             const gradArray = [];
             for (let i = 0; i < 6; i++) {
@@ -87,7 +91,8 @@ export default {
 
 <style scoped>
 .token {
-    --tokenSize: 70px;
+    --tokenSize: 74px;
+    box-sizing: border-box;
     width: var(--tokenSize);
     height: var(--tokenSize);
     border-radius: 50%;
@@ -97,7 +102,8 @@ export default {
     align-items: center;
 }
 .inner-token {
-    --innerTokenSize: 40px;
+    --innerTokenSize: 44px;
+    box-sizing: border-box;
     width: var(--innerTokenSize);
     height: var(--innerTokenSize);
     border: solid 2px;

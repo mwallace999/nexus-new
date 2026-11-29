@@ -1,8 +1,6 @@
 <template>
     <div class="player-window">
-        <div>
-            <button @click="onEndTurn" class="custom-button" style="background-color: blue;"> END TURN </button>
-        </div>
+        <button @click="onEndTurn" class="btn btn-brass"> END TURN </button>
     </div>
 </template>
 
@@ -29,15 +27,7 @@ export default {
 <style scoped>
 .player-window {
     height: 100%;
-    background-color: gray;
-}
-.custom-button {
-    background-color: rgb(225, 14, 14);
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    margin: 5px;
+    padding: 18px;
+    box-sizing: border-box;
 }
 </style>

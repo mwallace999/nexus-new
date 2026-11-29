@@ -22,7 +22,8 @@ body {
     margin: 0;
     height: 100vh;
     overflow: hidden;
-    background-color: silver; 
+    /* Oak woodgrain tabletop */
+    background: #3b1f12 url('./assets/table/Oak.jpg') center / cover;
 }
 #app {
     font-family: Avenir, Helvetica, Arial, sans-serif;

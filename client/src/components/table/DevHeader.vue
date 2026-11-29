@@ -1,7 +1,7 @@
 <template>
     <!-- Placeholder header for dev-only controls -->
     <div class="dev-header">
-        <button @click="newGame" class="custom-button"> NEW GAME </button>
+        <button @click="newGame" class="btn btn-oxblood"> NEW GAME </button>
         <label>
             THIS PLAYER:
             <select v-model.number="thisPlayer">
@@ -39,14 +39,20 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 28px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
-.custom-button {
-    background-color: rgb(225, 14, 14);
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 4px;
+select {
+    margin-left: 6px;
+    padding: 4px 8px;
+    border: 1px solid var(--brass);
+    border-radius: 6px;
+    background: #1e1c1a;
+    color: var(--cream);
+    font-family: inherit;
+    font-weight: 700;
     cursor: pointer;
 }
 </style>
